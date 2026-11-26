@@ -1,3 +1,5 @@
+import gsap from "gsap";
+
 /**
  * "We are present in" map — open contact popup on pin click
  */
@@ -5,6 +7,9 @@ const MOBILE_MQ = "(max-width: 991.98px)";
 const REDUCED_MQ = "(prefers-reduced-motion: reduce)";
 // Must match the popup fade-out duration in _map.scss
 const SWITCH_MS = 220;
+// Same format in both states so GSAP can interpolate the filter
+const SHADOW_ON = "drop-shadow(0px 10px 18px rgba(20, 20, 20, 0.2))";
+const SHADOW_OFF = "drop-shadow(0px 0px 0px rgba(20, 20, 20, 0))";
 
 export function initPresentMap(root = document) {
     const sections = [...root.querySelectorAll("[data-present-map]")];
@@ -39,22 +44,59 @@ function setupMap(section) {
     let hintPlayed = false;
     let switchTimer = 0;
 
+    gsap.set(countries, { transformOrigin: "50% 50%", filter: SHADOW_OFF });
+
+    /** Scale/shadow via GSAP — survives DOM re-ordering in raise() */
+    function animateCountry(country) {
+        if (!country) return;
+        const on = country.classList.contains("is-hover") || country.classList.contains("is-active");
+        gsap.to(country, {
+            scale: on ? 1.05 : 1,
+            filter: on ? SHADOW_ON : SHADOW_OFF,
+            duration: reducedMotion.matches ? 0 : on ? 0.5 : 0.35,
+            ease: on ? "back.out(1.6)" : "power2.out",
+            overwrite: "auto",
+        });
+    }
+
     function getCountry(point) {
         return countries.find((country) => country.dataset.mapCountry === point?.dataset.country);
+    }
+
+    /**
+     * SVG has no z-index — paint order = DOM order. Bring the country on top
+     * by moving the countries after it in front of it (the hovered node itself
+     * stays in place, so no extra pointerleave/pointerenter is fired).
+     */
+    function raise(country) {
+        if (!country) return;
+        let next = country.nextElementSibling;
+        while (next) {
+            const current = next;
+            next = next.nextElementSibling;
+            if (current.hasAttribute("data-map-country")) country.before(current);
+        }
     }
 
     /** Highlight country + its pin together */
     function setHover(point, state) {
         if (!point) return;
+        const country = getCountry(point);
         point.closest(".map__points-item")?.classList.toggle("is-hover", state);
-        getCountry(point)?.classList.toggle("is-hover", state);
+        country?.classList.toggle("is-hover", state);
+        animateCountry(country);
+        // Hover gone → the opened (scaled) country goes back on top
+        raise(state ? country : getCountry(active));
     }
 
     function setActive(point, state) {
         if (!point) return;
+        const country = getCountry(point);
         point.classList.toggle("is-active", state);
         point.setAttribute("aria-expanded", String(state));
-        getCountry(point)?.classList.toggle("is-active", state);
+        country?.classList.toggle("is-active", state);
+        animateCountry(country);
+        if (state) raise(country);
     }
 
     function fillPopup(point) {

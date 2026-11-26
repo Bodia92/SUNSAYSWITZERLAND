@@ -154,17 +154,9 @@ $map-mobile-w: calc(#{$map-mobile-h} * 1440 / 808);
         stroke-linejoin: round;
         pointer-events: auto;
         cursor: pointer;
-        transform-box: fill-box;
-        transform-origin: center;
-        transition:
-            transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-            filter 0.45s ease;
-
-        &.is-hover,
-        &.is-active {
-            transform: scale(1.05);
-            filter: drop-shadow(0 10px 18px rgba(20, 20, 20, 0.2));
-        }
+        // Scale + shadow on .is-hover / .is-active are animated with GSAP
+        // (present-map.js): CSS transitions get cancelled when the node is
+        // re-ordered in the SVG to be painted on top, which causes a jump.
 
         @include mq-down(lg) {
             stroke-width: 2;
@@ -589,7 +581,6 @@ $map-mobile-w: calc(#{$map-mobile-h} * 1440 / 808);
         opacity: 0;
     }
 
-    .map__country,
     .map__point,
     .map__popup,
     .map__popup-person,
