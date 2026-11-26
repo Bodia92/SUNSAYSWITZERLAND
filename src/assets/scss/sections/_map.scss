@@ -145,6 +145,32 @@ $map-mobile-w: calc(#{$map-mobile-h} * 1440 / 808);
         pointer-events: none;
     }
 
+    // .map__country — highlighted country shape (Switzerland, Austria, Ukraine)
+    &__country {
+        fill: var(--yellow-brand);
+        // Visible borders between neighbouring countries (CH / AT)
+        stroke: var(--white);
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+        pointer-events: auto;
+        cursor: pointer;
+        transform-box: fill-box;
+        transform-origin: center;
+        transition:
+            transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+            filter 0.45s ease;
+
+        &.is-hover,
+        &.is-active {
+            transform: scale(1.05);
+            filter: drop-shadow(0 10px 18px rgba(20, 20, 20, 0.2));
+        }
+
+        @include mq-down(lg) {
+            stroke-width: 2;
+        }
+    }
+
     // .map__points
     &__points {
         position: absolute;
@@ -162,6 +188,33 @@ $map-mobile-w: calc(#{$map-mobile-h} * 1440 / 808);
         top: var(--y);
         transform: translate(-50%, -50%);
         pointer-events: auto;
+
+        // Pulse ring at the pin tip — "alive" map
+        &::before {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            width: 28px;
+            height: 10px;
+            margin-left: -14px;
+            border-radius: 50%;
+            background: rgba(20, 20, 20, 0.35);
+            pointer-events: none;
+            animation: map-pin-pulse 2.4s ease-out infinite;
+        }
+
+        &:nth-child(2)::before {
+            animation-delay: 0.8s;
+        }
+
+        &:nth-child(3)::before {
+            animation-delay: 1.6s;
+        }
+
+        &.is-hover .map__point:not(.is-active) {
+            transform: translateY(-6px) scale(1.06);
+        }
     }
 
     // .map__point
@@ -172,18 +225,18 @@ $map-mobile-w: calc(#{$map-mobile-h} * 1440 / 808);
         background: none;
         cursor: pointer;
         color: inherit;
-        transition: transform 0.25s ease;
+        transform-origin: 50% 100%;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 
-        &.is-active,
-        &[aria-expanded="true"] {
-            transform: scale(1.08);
+        &.is-active {
+            transform: translateY(-6px) scale(1.12);
             z-index: 2;
         }
 
-        @media (any-hover: hover) {
-            &:hover {
-                transform: scale(1.06);
-            }
+        &:focus-visible {
+            outline: 2px solid var(--black);
+            outline-offset: 4px;
+            border-radius: 50%;
         }
     }
 
@@ -249,33 +302,76 @@ $map-mobile-w: calc(#{$map-mobile-h} * 1440 / 808);
         border-radius: 24px;
         background: var(--white);
         box-shadow: 0 16px 48px rgba(20, 20, 20, 0.12);
-        transform: translateY(-50%);
+        transform: translateY(-50%) scale(0.92);
+        transform-origin: center;
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
         transition:
-            opacity 0.3s ease,
-            visibility 0.3s ease,
-            transform 0.3s ease;
+            opacity 0.35s ease,
+            visibility 0.35s ease,
+            transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 
         &.is-open {
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
-            transform: translateY(-50%);
+            transform: translateY(-50%) scale(1);
         }
 
-        @media (max-width: 991.98px) {
+        // Switching between people: quick fade/scale out (SWITCH_MS in present-map.js)
+        &.is-open.is-switching {
+            opacity: 0;
+            transform: translateY(-50%) scale(0.94);
+            transition-duration: 0.22s;
+        }
+
+        // Content stagger on appear
+        .map__popup-person,
+        .map__popup-list > li {
+            opacity: 0;
+            transform: translateY(10px);
+            transition:
+                opacity 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        &.is-open:not(.is-switching) {
+            .map__popup-person,
+            .map__popup-list > li {
+                opacity: 1;
+                transform: none;
+                transition-duration: 0.4s;
+            }
+
+            .map__popup-person {
+                transition-delay: 0.1s;
+            }
+
+            .map__popup-list > li {
+                @for $i from 1 through 3 {
+                    &:nth-child(#{$i}) {
+                        transition-delay: #{0.1s + $i * 0.06s};
+                    }
+                }
+            }
+        }
+
+        @include mq-down(lg) {
             top: 50%;
             left: 50%;
             right: auto;
             width: min(360px, calc(100% - 32px));
             padding: 24px 20px 20px;
             border-radius: 16px;
-            transform: translate(-50%, -45%);
+            transform: translate(-50%, -50%) scale(0.92);
 
             &.is-open {
-                transform: translate(-50%, -50%);
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            &.is-open.is-switching {
+                transform: translate(-50%, -50%) scale(0.94);
             }
         }
     }
@@ -472,5 +568,33 @@ $map-mobile-w: calc(#{$map-mobile-h} * 1440 / 808);
         line-height: 1.5;
         overflow-wrap: anywhere;
         transition: color 0.25s ease;
+    }
+}
+
+@keyframes map-pin-pulse {
+    0% {
+        opacity: 0.6;
+        transform: scale(0.4);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(2.2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map__points-item::before {
+        animation: none;
+        opacity: 0;
+    }
+
+    .map__country,
+    .map__point,
+    .map__popup,
+    .map__popup-person,
+    .map__popup-list > li {
+        transition-duration: 0.01s !important;
+        transition-delay: 0s !important;
     }
 }

@@ -2,6 +2,9 @@
  * "We are present in" map — open contact popup on pin click
  */
 const MOBILE_MQ = "(max-width: 991.98px)";
+const REDUCED_MQ = "(prefers-reduced-motion: reduce)";
+// Must match the popup fade-out duration in _map.scss
+const SWITCH_MS = 220;
 
 export function initPresentMap(root = document) {
     const sections = [...root.querySelectorAll("[data-present-map]")];
@@ -18,6 +21,9 @@ function setupMap(section) {
 
     const closeBtn = popup.querySelector("[data-map-close]");
     const media = window.matchMedia(MOBILE_MQ);
+    const reducedMotion = window.matchMedia(REDUCED_MQ);
+    const countries = [...section.querySelectorAll("[data-map-country]")];
+    const pointByCountry = new Map(points.map((point) => [point.dataset.country, point]));
     const els = {
         photo: popup.querySelector("[data-map-photo]"),
         name: popup.querySelector("[data-map-name]"),
@@ -31,6 +37,25 @@ function setupMap(section) {
 
     let active = null;
     let hintPlayed = false;
+    let switchTimer = 0;
+
+    function getCountry(point) {
+        return countries.find((country) => country.dataset.mapCountry === point?.dataset.country);
+    }
+
+    /** Highlight country + its pin together */
+    function setHover(point, state) {
+        if (!point) return;
+        point.closest(".map__points-item")?.classList.toggle("is-hover", state);
+        getCountry(point)?.classList.toggle("is-hover", state);
+    }
+
+    function setActive(point, state) {
+        if (!point) return;
+        point.classList.toggle("is-active", state);
+        point.setAttribute("aria-expanded", String(state));
+        getCountry(point)?.classList.toggle("is-active", state);
+    }
 
     function fillPopup(point) {
         const { dataset } = point;
@@ -52,38 +77,54 @@ function setupMap(section) {
     }
 
     function open(point) {
-        if (active && active !== point) {
-            active.classList.remove("is-active");
-            active.setAttribute("aria-expanded", "false");
+        const wasOpen = popup.classList.contains("is-open");
+        const prev = active;
+
+        if (prev && prev !== point) setActive(prev, false);
+        active = point;
+        setActive(point, true);
+
+        window.clearTimeout(switchTimer);
+
+        // Already open with another person: fade/scale out → swap data → back in
+        if (wasOpen && prev !== point && !reducedMotion.matches) {
+            popup.classList.add("is-switching");
+            switchTimer = window.setTimeout(() => {
+                fillPopup(point);
+                popup.classList.remove("is-switching");
+            }, SWITCH_MS);
+            return;
         }
 
+        popup.classList.remove("is-switching");
         fillPopup(point);
-        active = point;
-        point.classList.add("is-active");
-        point.setAttribute("aria-expanded", "true");
-
         popup.hidden = false;
         popup.setAttribute("aria-hidden", "false");
-        requestAnimationFrame(() => popup.classList.add("is-open"));
+        // Double rAF: let `hidden` removal paint before transition starts
+        requestAnimationFrame(() => requestAnimationFrame(() => popup.classList.add("is-open")));
     }
 
     function close() {
         if (!active && !popup.classList.contains("is-open")) return;
 
-        popup.classList.remove("is-open");
+        window.clearTimeout(switchTimer);
+        popup.classList.remove("is-open", "is-switching");
         popup.setAttribute("aria-hidden", "true");
 
-        points.forEach((point) => {
-            point.classList.remove("is-active");
-            point.setAttribute("aria-expanded", "false");
-        });
+        points.forEach((point) => setActive(point, false));
         active = null;
 
-        const onEnd = () => {
-            if (!popup.classList.contains("is-open")) popup.hidden = true;
+        const onEnd = (e) => {
+            if (e.target !== popup || e.propertyName !== "opacity") return;
             popup.removeEventListener("transitionend", onEnd);
+            if (!popup.classList.contains("is-open")) popup.hidden = true;
         };
         popup.addEventListener("transitionend", onEnd);
+    }
+
+    function toggle(point) {
+        if (point === active && popup.classList.contains("is-open")) close();
+        else open(point);
     }
 
     function updateEdgeFades() {
@@ -160,12 +201,28 @@ function setupMap(section) {
     points.forEach((point) => {
         point.addEventListener("click", (e) => {
             e.stopPropagation();
-            if (point === active && popup.classList.contains("is-open")) {
-                close();
-                return;
-            }
-            open(point);
+            toggle(point);
         });
+        // Hover on the static <li>, not the button: the button lifts on hover,
+        // so listening on it makes the pin jitter when the cursor is at its edge
+        const item = point.closest(".map__points-item") || point;
+        item.addEventListener("pointerenter", () => setHover(point, true));
+        item.addEventListener("pointerleave", () => setHover(point, false));
+        point.addEventListener("focus", () => setHover(point, true));
+        point.addEventListener("blur", () => setHover(point, false));
+    });
+
+    // Country shape is clickable too and highlights its pin
+    countries.forEach((country) => {
+        const point = pointByCountry.get(country.dataset.mapCountry);
+        if (!point) return;
+
+        country.addEventListener("click", (e) => {
+            e.stopPropagation();
+            toggle(point);
+        });
+        country.addEventListener("pointerenter", () => setHover(point, true));
+        country.addEventListener("pointerleave", () => setHover(point, false));
     });
 
     closeBtn?.addEventListener("click", (e) => {
@@ -175,7 +232,7 @@ function setupMap(section) {
 
     document.addEventListener("click", (e) => {
         if (!popup.classList.contains("is-open")) return;
-        if (popup.contains(e.target) || e.target.closest("[data-map-point]")) return;
+        if (popup.contains(e.target) || e.target.closest("[data-map-point], [data-map-country]")) return;
         close();
     });
 
