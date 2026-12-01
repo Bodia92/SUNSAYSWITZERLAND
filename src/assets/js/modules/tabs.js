@@ -20,6 +20,10 @@
  *     Content Contacts
  *   </div>
  * </div>
+ *
+ * Pass active tab into a form field (e.g. CF7 [hidden office]):
+ * <div data-tabs data-tabs-field="office"> … <input type="hidden" name="office"> … </div>
+ * Value = button's data-tab-value, otherwise its text.
  */
 
 const ACTIVE_CLASS = "is-active";
@@ -45,6 +49,16 @@ function initTabs(root, options = {}) {
     // Блокування під час анімації (щоб швидкі кліки не ламали верстку)
     let isAnimating = false;
 
+    // ── Sync active tab into form field (data-tabs-field) ─────────────────
+    const fieldName = root.dataset.tabsField;
+    function syncField(btn) {
+        if (!fieldName || !btn) return;
+        const value = btn.dataset.tabValue ?? btn.textContent.trim();
+        root.querySelectorAll(`[name="${fieldName}"]`).forEach((field) => {
+            field.value = value;
+        });
+    }
+
     // ── Activate tab by name ──────────────────────────────────────────────
     function activate(tabName, animate = true) {
         if (isAnimating) return;
@@ -66,6 +80,8 @@ function initTabs(root, options = {}) {
             b.setAttribute("aria-selected", b === targetBtn ? "true" : "false");
             b.setAttribute("tabindex", b === targetBtn ? "0" : "-1");
         });
+
+        syncField(targetBtn);
 
         if (animate && currentPanels.length) {
             isAnimating = true;
@@ -168,6 +184,7 @@ function initTabs(root, options = {}) {
 
     // ── Init ──────────────────────────────────────────────────────────────
     setupAria();
+    syncField(btns.find((b) => b.classList.contains(ACTIVE_CLASS)));
     root.addEventListener("click", onClick);
     root.addEventListener("keydown", onKeydown);
     root._tabsInit = true;

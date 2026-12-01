@@ -33,6 +33,9 @@
             --btn-border: var(--black);
             --btn-icon-bg: var(--yellow-brand);
 
+            // same as .btn-main:hover — glow shrinks together with the color change
+            box-shadow: 0 0 0 1px rgba(255, 243, 190, 0.4);
+
             .arrow-icon {
                 transform: rotate(45deg);
             }

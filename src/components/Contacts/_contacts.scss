@@ -29,6 +29,8 @@
         @media (max-width: 991.98px) {
             display: flex;
             flex-direction: column;
+            // start from grid made items as wide as nowrap file titles → overflow on 360px
+            align-items: stretch;
             gap: 16px;
             padding: 0;
             border-radius: 0;

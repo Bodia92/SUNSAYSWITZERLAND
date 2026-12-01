@@ -35,7 +35,7 @@
             text-align: left;
 
             span {
-                @include af(90, 40);
+                @include af(90, 36);
             }
         }
     }
@@ -164,7 +164,7 @@
         color: var(--white);
         text-align: center;
         font-family: var(--font-roboto);
-        @include af(90, 40);
+        @include af(90, 36);
         font-weight: 700;
         line-height: 1;
         letter-spacing: -0.04em;
@@ -181,7 +181,7 @@
         span {
             display: block;
             color: var(--yellow-brand);
-            @include af(80, 40);
+            @include af(80, 36);
         }
     }
 

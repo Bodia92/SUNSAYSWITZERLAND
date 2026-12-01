@@ -8,6 +8,15 @@ h5,
 h6 {
     font-weight: 600;
     line-height: 1.2;
+
+    // Long German compounds (GROSSBATTERIESPEICHER, BETEILIGUNGSMÖGLICHKEITEN) don't fit on phones:
+    // hyphenate by <html lang>, skip short words (UTILITY), break-word as fallback for Safari
+    @include mq-down(md) {
+        -webkit-hyphens: auto;
+        hyphens: auto;
+        hyphenate-limit-chars: 10 4 4;
+        overflow-wrap: break-word;
+    }
 }
 
 a {
@@ -56,7 +65,7 @@ a {
     }
 
     h1 {
-        @include af(90, 40);
+        @include af(90, 36);
     }
 
     h2 {

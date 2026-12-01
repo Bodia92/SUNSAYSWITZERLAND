@@ -20,6 +20,9 @@
     </div>
 
     <input type="hidden" name="form-started" value="" data-form-started>
+    {{#if office}}
+        <input type="hidden" name="office" value="{{office}}">
+    {{/if}}
 
     <div class="form-body">
         <div class="form-grid">

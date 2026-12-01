@@ -70,8 +70,17 @@
         }
 
         &.is-current {
+            flex-shrink: 1;
+            min-width: 0;
             color: var(--sriblo);
         }
+    }
+
+    // long page names (DE) — ellipsis instead of horizontal scroll
+    &__current {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     &__item + &__item::before,
