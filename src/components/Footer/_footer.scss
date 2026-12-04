@@ -398,3 +398,9 @@
         }
     }
 }
+
+// WPML footer language switcher: show native name only ("Deutsch", not "Deutsch (German)").
+// Proper fix is in WPML → Language switcher options; this keeps it clean regardless.
+.wpml-ls-statics-footer .wpml-ls-display {
+    display: none;
+}
