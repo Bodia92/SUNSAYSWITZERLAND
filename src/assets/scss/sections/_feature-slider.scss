@@ -1,6 +1,14 @@
 @use "@/assets/scss/abstracts/_mixins.scss" as *;
 
 .feature-slider {
+    // client: too much empty space before the next block on mobile — the dots already close the section
+    &.bg-grey,
+    &.bg-white {
+        @include mq-down(lg) {
+            padding-bottom: 32px;
+        }
+    }
+
     // .feature-slider__title
     &__title {
         text-align: center;
@@ -34,6 +42,11 @@
         overflow: hidden;
         padding: 16px 20px 48px;
         margin: -16px -20px 0;
+
+        // the 48px are room for the desktop hover shadow; on mobile they only add empty space under the dots
+        @include mq-down(lg) {
+            padding-bottom: 0;
+        }
     }
 
     // .feature-slider__slider
@@ -48,6 +61,10 @@
             // inset card so shadow isn’t covered by neighbor slides
             padding: 4px 8px 16px;
             box-sizing: border-box;
+
+            @include mq-down(lg) {
+                padding-bottom: 4px;
+            }
 
             &:hover,
             &:focus-within {

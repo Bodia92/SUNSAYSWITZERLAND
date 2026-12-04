@@ -56,6 +56,13 @@
             text-align: left;
         }
     }
+
+    // contacts hero has only the title — full-screen height leaves too much empty space on mobile
+    &.hero--contacts {
+        @include mq-down(lg) {
+            min-height: calc(var(--vh, 1vh) * 50);
+        }
+    }
     // article open page
     &.hero--article {
         align-items: flex-start;

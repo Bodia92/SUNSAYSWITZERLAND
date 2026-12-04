@@ -1,7 +1,9 @@
 import gsap from "gsap";
 
 /**
- * "We are present in" map — open contact popup on pin click
+ * "We are present in" map — open contact popup on pin click.
+ * data-map-default="ch" on the section: on desktop that country's contacts are
+ * shown by default, pinned to the left of its pin (popup can't be closed, other pins switch it).
  */
 const MOBILE_MQ = "(max-width: 991.98px)";
 const REDUCED_MQ = "(prefers-reduced-motion: reduce)";
@@ -39,6 +41,10 @@ function setupMap(section) {
         emailLink: popup.querySelector("[data-map-email-link]"),
         location: popup.querySelector("[data-map-location]"),
     };
+
+    const defaultPoint = pointByCountry.get(section.dataset.mapDefault);
+    // Desktop + default country: popup works as a permanent contact card
+    const isPinned = () => Boolean(defaultPoint) && !media.matches;
 
     let active = null;
     let hintPlayed = false;
@@ -164,8 +170,26 @@ function setupMap(section) {
         popup.addEventListener("transitionend", onEnd);
     }
 
+    /** Pixel x of the default pin inside the container — popup is placed to the left of it */
+    function updateAnchor() {
+        if (!defaultPoint || !container) return;
+        const pin = defaultPoint.getBoundingClientRect();
+        const box = container.getBoundingClientRect();
+        container.style.setProperty("--anchor-x", `${Math.round(pin.left + pin.width / 2 - box.left)}px`);
+    }
+
+    function syncPinned() {
+        updateAnchor();
+        if (isPinned()) {
+            if (!active) open(defaultPoint);
+        } else if (defaultPoint) {
+            close();
+        }
+    }
+
     function toggle(point) {
-        if (point === active && popup.classList.contains("is-open")) close();
+        if (isPinned()) open(point);
+        else if (point === active && popup.classList.contains("is-open")) close();
         else open(point);
     }
 
@@ -273,14 +297,20 @@ function setupMap(section) {
     });
 
     document.addEventListener("click", (e) => {
-        if (!popup.classList.contains("is-open")) return;
+        if (isPinned() || !popup.classList.contains("is-open")) return;
         if (popup.contains(e.target) || e.target.closest("[data-map-point], [data-map-country]")) return;
         close();
     });
 
     document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") close();
+        if (e.key === "Escape" && !isPinned()) close();
     });
+
+    if (defaultPoint) {
+        syncPinned();
+        media.addEventListener("change", syncPinned);
+        window.addEventListener("resize", updateAnchor);
+    }
 
     if (viewport) {
         viewport.addEventListener("scroll", updateEdgeFades, { passive: true });
