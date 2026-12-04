@@ -40,7 +40,7 @@
         max-width: 100%;
         color: #b9b9b9;
         font-family: var(--font-roboto);
-        @include af(40, 24);
+        @include t-h3;
         font-weight: 700;
         line-height: 1.1;
         letter-spacing: -0.02em;
@@ -70,7 +70,7 @@
     &__text {
         min-width: 0;
         max-width: 100%;
-        @include af(16, 14);
+        @include t-body;
         font-weight: 400;
         line-height: 1.5;
         color: var(--black);
@@ -178,7 +178,7 @@
     &__item-title {
         color: var(--white);
         font-family: var(--font-roboto);
-        @include af(20, 14);
+        @include t-body;
         font-weight: 700;
         line-height: 1.4;
         text-transform: uppercase;
@@ -204,7 +204,7 @@
     // .we-are__item-text
     &__item-text {
         font-family: var(--font-roboto);
-        @include af(32, 24);
+        @include t-h3;
         font-weight: 700;
         line-height: 1.12;
         letter-spacing: -0.02em;

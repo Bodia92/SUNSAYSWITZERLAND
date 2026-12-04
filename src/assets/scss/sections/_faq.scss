@@ -10,8 +10,7 @@
     &__text {
         text-align: center;
         color: var(--gray-color);
-        font-size: 16px;
-        font-style: italic;
+        @include t-lead;
         font-weight: 500;
         line-height: 150%;
         max-width: 350px;
@@ -117,7 +116,7 @@
         flex: 1 1 auto;
         min-width: 0;
         font-family: var(--font-roboto);
-        @include af(28, 16);
+        @include t-h4;
         font-weight: 700;
         line-height: 1.14;
         text-transform: uppercase;
@@ -215,7 +214,7 @@
         p {
             margin: 0;
             color: var(--black);
-            @include af(16, 12);
+            @include t-body;
             font-weight: 400;
             line-height: 1.5;
 

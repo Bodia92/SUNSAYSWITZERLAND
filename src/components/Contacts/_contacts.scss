@@ -56,7 +56,7 @@
     &__title {
         color: var(--black);
         font-family: var(--font-roboto);
-        font-size: 32px;
+        @include t-h3;
         font-weight: 700;
         line-height: 140%;
         text-transform: uppercase;
@@ -430,7 +430,7 @@
         margin: 0 0 20px;
         color: var(--black);
         font-family: var(--font-roboto);
-        @include af(32, 28);
+        @include t-h3;
         font-weight: 700;
         line-height: 1.4;
         text-transform: uppercase;

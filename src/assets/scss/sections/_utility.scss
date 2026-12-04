@@ -114,7 +114,7 @@
     &__subtitle {
         color: var(--white);
         font-family: var(--font-roboto);
-        @include af(80, 36);
+        @include t-h2;
         font-weight: 700;
         line-height: 100%;
         letter-spacing: -0.04em;
@@ -317,7 +317,7 @@
     &__item-title {
         color: var(--black);
         font-family: var(--font-roboto);
-        @include af(24, 16);
+        @include t-h4;
         font-weight: 700;
         line-height: 150%;
         text-transform: uppercase;
@@ -326,7 +326,7 @@
     // .utility__item-text
     &__item-text {
         color: var(--gray-brand);
-        @include af(16, 14);
+        @include t-body;
         font-weight: 400;
         line-height: 150%;
     }

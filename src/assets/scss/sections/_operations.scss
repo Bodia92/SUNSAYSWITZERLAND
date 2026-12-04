@@ -70,7 +70,7 @@
 
     // .operations__item-title
     &__item-title {
-        @include af(40, 24);
+        @include t-h3;
         font-weight: 700;
         line-height: 1;
         font-family: var(--font-roboto);
@@ -89,7 +89,7 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        @include af(20, 16);
+        @include t-body;
         font-weight: 700;
         line-height: 1.4;
         font-family: var(--font-roboto);

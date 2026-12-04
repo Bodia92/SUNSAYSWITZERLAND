@@ -80,7 +80,7 @@
     &__label {
         color: var(--black);
         font-family: var(--font-roboto);
-        @include af(24, 14);
+        @include t-lead;
         font-weight: 700;
         line-height: 1.16;
         text-transform: uppercase;

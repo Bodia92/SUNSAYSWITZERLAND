@@ -12,9 +12,6 @@
     overflow: hidden;
 
     @media (max-width: 991.98px) {
-    }
-
-    @media (max-width: 991.98px) {
         flex-direction: column;
         border-radius: 0;
         background: transparent;
@@ -138,7 +135,7 @@
             border-radius: 1000px;
             background: var(--light-bg);
             color: var(--black);
-            font-size: 12px;
+            @include t-small;
             gap: 6px;
 
             img {
@@ -171,7 +168,6 @@
         }
 
         @media (max-width: 991.98px) {
-            font-size: 12px;
             font-weight: 400;
         }
     }
@@ -183,10 +179,6 @@
         line-height: 1.4;
         color: var(--black);
         white-space: nowrap;
-
-        @media (max-width: 991.98px) {
-            font-size: 12px;
-        }
     }
 
     // .project-card__head
@@ -208,7 +200,7 @@
         line-height: 1.2;
         text-transform: uppercase;
         color: var(--black);
-        @include av("font-size", 40, 24);
+        @include t-h3;
 
         @media (max-width: 991.98px) {
             line-height: 1.12;
@@ -224,8 +216,7 @@
     &__subtitle {
         display: block;
         font-weight: 500;
-        @include af(16, 14);
-        font-style: italic;
+        @include t-body;
         line-height: 1.5;
         color: var(--gray-color);
     }
@@ -242,7 +233,7 @@
         display: flex;
         align-items: baseline;
         padding: 16px 0;
-        @include af(16, 14);
+        @include t-body;
         color: var(--black);
         line-height: 1.2;
         border-bottom: 1px solid var(--stroke-line);
@@ -265,7 +256,6 @@
 
         @media (max-width: 991.98px) {
             padding: 12px 0;
-            font-size: 14px;
         }
     }
 

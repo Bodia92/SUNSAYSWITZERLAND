@@ -65,27 +65,27 @@ a {
     }
 
     h1 {
-        @include af(90, 36);
+        @include t-h1;
     }
 
     h2 {
-        @include af(56, 28);
+        @include t-h2;
     }
 
     h3 {
-        @include af(40, 32);
+        @include t-h3;
     }
 
     h4 {
-        @include af(32, 24);
+        @include t-h4;
     }
 
     h5 {
-        @include af(24, 20);
+        @include t-lead;
     }
 
     h6 {
-        @include af(20, 16);
+        @include t-body;
     }
 
     ul,

@@ -4,7 +4,7 @@
     text-align: center;
     font-family: var(--font-roboto);
     color: var(--black);
-    @include af(56, 32);
+    @include t-h2;
     font-weight: 700;
     line-height: 1.2;
     text-transform: uppercase;
@@ -28,8 +28,7 @@
     margin-right: auto;
     color: var(--gray-color);
     text-align: center;
-    @include af(28, 20);
-    font-style: italic;
+    @include t-lead;
     font-weight: 500;
     line-height: 150%;
 }
@@ -41,8 +40,7 @@
     margin-right: auto;
     color: var(--gray-color);
     text-align: center;
-    font-size: 16px;
-    font-style: italic;
+    @include t-lead;
     font-weight: 500;
     line-height: 150%;
 
@@ -84,7 +82,7 @@
 }
 
 .page-title {
-    @include av("font-size", 90, 36);
+    @include t-h1;
     font-weight: 700;
     padding: 0;
     font-family: var(--font-roboto);

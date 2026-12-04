@@ -74,7 +74,7 @@
     &__title {
         color: var(--black);
         font-family: var(--font-roboto);
-        @include af(48, 28);
+        @include t-h3;
         font-weight: 700;
         line-height: 100%;
         letter-spacing: -0.02em;
@@ -100,7 +100,7 @@
     &__subtitle {
         color: var(--black);
         font-family: var(--font-roboto);
-        @include af(20, 16);
+        @include t-lead;
         font-weight: 400;
         line-height: 100%;
         letter-spacing: -0.02em;
@@ -121,7 +121,7 @@
     // .item-participation__text
     &__text {
         color: var(--gray-brand);
-        @include af(16, 14);
+        @include t-body;
         font-weight: 400;
         line-height: 150%;
 
@@ -153,7 +153,7 @@
         border-top: 1px solid var(--stroke);
 
         color: var(--black);
-        @include af(16, 14);
+        @include t-body;
         font-weight: 400;
         line-height: 150%;
 

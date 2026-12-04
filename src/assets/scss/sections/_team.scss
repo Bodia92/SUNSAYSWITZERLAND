@@ -149,7 +149,7 @@
         margin: 0;
         color: var(--black);
         font-family: var(--font-roboto);
-        font-size: 24px;
+        @include t-h4;
         font-weight: 700;
         line-height: 1.4;
         text-transform: uppercase;

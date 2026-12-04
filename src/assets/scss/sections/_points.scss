@@ -175,7 +175,7 @@
             }
 
             .point-card__title {
-                @include av("font-size", 24, 20);
+                @include t-h4;
             }
         }
     }

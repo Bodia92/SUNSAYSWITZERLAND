@@ -81,7 +81,7 @@
     // .matters__item-title
     &__item-title {
         padding-right: 32px;
-        @include af(40, 24);
+        @include t-h3;
         font-weight: 700;
         line-height: 1.2;
         font-family: var(--font-roboto);
@@ -90,7 +90,7 @@
 
     // .matters__item-text
     &__item-text {
-        @include af(16, 12);
+        @include t-body;
         font-weight: 400;
         line-height: 1.5;
     }

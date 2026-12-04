@@ -199,3 +199,33 @@ $minWidth: 420; // Мінімальна ширина екрану (мобілк�
 //   @include av('font-size', 48, 24); // Працює і для шрифтів
 //   @include av('margin-bottom', 32, 16);
 // }
+
+// Type scale (desktop / mobile). Client asked for as few font sizes as possible —
+// use these instead of ad-hoc af()/font-size values.
+@mixin t-h1 {
+    @include af(80, 40);
+}
+
+@mixin t-h2 {
+    @include af(56, 32);
+}
+
+@mixin t-h3 {
+    @include af(32, 24);
+}
+
+@mixin t-h4 {
+    @include af(24, 20);
+}
+
+@mixin t-lead {
+    @include af(20, 18);
+}
+
+@mixin t-body {
+    font-size: 16px;
+}
+
+@mixin t-small {
+    font-size: 14px;
+}

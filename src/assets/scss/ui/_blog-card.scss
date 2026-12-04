@@ -106,7 +106,7 @@
         display: block;
         font-family: var(--font-roboto);
         color: var(--black);
-        @include af(24, 20);
+        @include t-h4;
         font-weight: 700;
         line-height: 1.2;
         text-transform: uppercase;
