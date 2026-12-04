@@ -84,13 +84,25 @@
     }
 
     // .insights-slider__wrap
+    // mobile: full-bleed, so the neighbour card is clipped at the screen edge, not the container (same as .blog-more)
     &__wrap {
         min-width: 0;
+
+        @include mq-down(lg) {
+            margin-inline: calc(var(--padding-container) * -1);
+        }
     }
 
     // .insights-slider__slider
     &__slider {
         overflow: hidden;
+
+        // &.swiper: beats `.swiper { padding: 0 }` from Swiper's CSS (loaded later from JS)
+        &.swiper {
+            @include mq-down(lg) {
+                padding-inline: var(--padding-container);
+            }
+        }
 
         &:not(.swiper-initialized) {
             .swiper-wrapper {

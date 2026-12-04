@@ -13,13 +13,10 @@
     border-radius: 16px;
     border: 1px solid var(--stroke-line);
     background: var(--white);
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+    transition: border 0.3s ease;
     @media (any-hover: hover) {
         &:hover {
-            box-shadow: 0 12px 40px rgba(20, 20, 20, 0.08);
-
+            border-color: var(--yellow-brand);
             .blog-card__media img {
                 transform: scale(1.04);
             }

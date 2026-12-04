@@ -535,8 +535,9 @@ function initFeatureSliders() {
         new Swiper(sliderEl, {
             modules: [Navigation, Pagination],
             speed: 600,
-            spaceBetween: 12,
-            slidesPerView: 1,
+            spaceBetween: 16,
+            // mobile: next card peeks on the right (wrap is full-bleed, see _feature-slider.scss)
+            slidesPerView: 1.2,
             watchOverflow: true,
             watchSlidesProgress: true,
             grabCursor: true,
@@ -555,7 +556,8 @@ function initFeatureSliders() {
                     slidesPerView: Math.min(desktopCount, 4),
                     spaceBetween: 24,
                 },
-                1200: {
+                // 5 cards only from 1440: narrower 5-col cards can't fit title + icon
+                1440: {
                     slidesPerView: desktopCount,
                     spaceBetween: 24,
                 },
@@ -585,7 +587,7 @@ function initBlogSliders() {
             modules: [Navigation, Pagination],
             speed: 600,
             spaceBetween: 16,
-            slidesPerView: 1,
+            slidesPerView: 1.2,
             watchOverflow: true,
             watchSlidesProgress: true,
             grabCursor: true,

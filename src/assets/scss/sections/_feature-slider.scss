@@ -1,12 +1,19 @@
 @use "@/assets/scss/abstracts/_mixins.scss" as *;
 
 .feature-slider {
-    // client: too much empty space before the next block on mobile — the dots already close the section
-    &.bg-grey,
+    // Page background is the same #fafafa as .bg-grey, so the section paddings read as empty space
+    // and stack with the neighbour's paddings (grey → grey gave ~250px). The cards/dots close the section.
+    &.bg-grey {
+        padding-bottom: 0;
+    }
+
+    .what-we-do + &.bg-grey {
+        padding-top: 0;
+    }
+
+    // white panel on the grey page needs its own bottom padding
     &.bg-white {
-        @include mq-down(lg) {
-            padding-bottom: 32px;
-        }
+        @include av("padding-bottom", 48, 32);
     }
 
     // .feature-slider__title
@@ -40,10 +47,15 @@
         min-width: 0;
         // clip off-screen slides, but keep room for hover lift + shadow
         overflow: hidden;
-        padding: 16px 20px 48px;
+        padding: 16px 20px 32px;
         margin: -16px -20px 0;
 
-        // the 48px are room for the desktop hover shadow; on mobile they only add empty space under the dots
+        // the 32px are room for the desktop hover shadow: pull them back so they don't add to the layout;
+        // on mobile there is no hover, so no room is needed under the dots
+        @include mq(lg) {
+            margin-bottom: -32px;
+        }
+
         @include mq-down(lg) {
             padding-bottom: 0;
         }
@@ -61,9 +73,11 @@
             // inset card so shadow isn’t covered by neighbor slides
             padding: 4px 8px 16px;
             box-sizing: border-box;
+            container-type: inline-size;
 
+            // no hover on mobile: no shadow room needed, cards line up with the container like .blog-more
             @include mq-down(lg) {
-                padding-bottom: 4px;
+                padding: 4px 0;
             }
 
             &:hover,
@@ -158,9 +172,8 @@
 .feature-card {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 16px;
     height: 100%;
-    min-height: 200px;
     padding: 24px;
     border-radius: 24px;
     background: var(--white);
@@ -170,7 +183,7 @@
     cursor: pointer;
 
     @media (max-width: 991.98px) {
-        gap: 20px;
+        gap: 12px;
         padding: 20px;
         border-radius: 12px;
     }
@@ -189,7 +202,7 @@
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
-        gap: 12px;
+        gap: 16px;
     }
 
     // .feature-card__heading
@@ -242,10 +255,6 @@
         width: 40px;
         height: 40px;
 
-        @media (min-width: 992px) {
-            transform: translate(8px, -8px);
-        }
-
         img {
             display: block;
             width: 100%;
@@ -256,11 +265,37 @@
 
     // .feature-card__text
     &__text {
-        margin-top: auto;
         color: var(--black);
         font-size: 16px;
         font-weight: 400;
         line-height: 1.5;
+    }
+
+    // 5 cards per row (≥ 1440, see slider.js): smaller title and icon so long words don't hit the icon
+    .feature-slider__slider[data-desktop="5"] & {
+        @include mq("2xl") {
+            .feature-card__head {
+                flex-direction: row; // keeps the icon on the right despite the narrow-card container query
+                gap: 12px;
+            }
+
+            .feature-card__title {
+                @include t-lead;
+            }
+
+            .feature-card__icon {
+                width: 32px;
+                height: 32px;
+            }
+        }
+    }
+
+    // Narrow cards (tablet, 3–4 per row): title + icon don't fit in one row — icon goes above the title
+    @container (max-width: 250px) {
+        .feature-card__head {
+            flex-direction: column-reverse;
+            gap: 12px;
+        }
     }
 
     // Stage cards (EDS / RTB / COD…)
