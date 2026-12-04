@@ -229,3 +229,33 @@ $minWidth: 420; // Мінімальна ширина екрану (мобілк�
 @mixin t-small {
     font-size: 14px;
 }
+
+// Mobile scroll track with neighbour slides peeking on both sides (Tesla-style).
+// Full-bleed: bleeds over the container padding; slides snap to center,
+// first/last slides stay aligned with the container edge.
+@mixin peek-track($gap: 10px, $peek: 40px) {
+    display: flex;
+    flex-direction: row;
+    gap: $gap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--padding-container);
+    overscroll-behavior-x: contain;
+    margin-inline: calc(var(--padding-container) * -1);
+    padding-inline-start: var(--padding-container);
+    @include hidden-scrollbar;
+
+    // trailing spacer: inline-end padding of scroll containers is unreliable in Safari
+    &::after {
+        content: "";
+        flex: 0 0 calc(var(--padding-container) - #{$gap});
+    }
+
+    > * {
+        flex: 0 0 calc(100% - var(--padding-container) * 2 - #{$peek});
+        width: auto;
+        min-width: 0;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+    }
+}

@@ -35,11 +35,16 @@
             gap: 16px;
         }
 
-        @media (max-width: 991.98px) {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
+        @include mq-down(lg) {
+            @include peek-track;
+            scroll-behavior: smooth;
             margin-top: 16px;
+        }
+    }
+
+    .swiper-nav {
+        @include mq(lg) {
+            display: none;
         }
     }
 

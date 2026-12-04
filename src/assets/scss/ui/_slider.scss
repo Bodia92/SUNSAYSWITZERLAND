@@ -1,3 +1,5 @@
+@use "@/assets/scss/abstracts/_mixins.scss" as *;
+
 // ----------------------------------------------------------------
 // Слайдер
 .swiper-pagination {
@@ -69,10 +71,55 @@
         background: var(--yellow-brand);
     }
 
+    // .swiper-nav__bullets — mobile dots instead of arrows (Tesla-style)
+    &__bullets {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    // .swiper-nav__bullet
+    &__bullet {
+        flex-shrink: 0;
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: var(--stroke);
+        cursor: pointer;
+        transition: background 0.3s ease;
+
+        &.is-active {
+            background: var(--yellow-brand);
+        }
+    }
+
+    @include mq-down(lg) {
+        .swiper-button-next,
+        .swiper-button-prev,
+        .swiper-nav__dot {
+            display: none;
+        }
+
+        .swiper-nav__bullets {
+            display: flex;
+
+            &.is-locked {
+                display: none;
+            }
+        }
+    }
+
     &--light {
         .swiper-button-next,
         .swiper-button-prev {
             color: var(--white);
+        }
+
+        .swiper-nav__bullet:not(.is-active) {
+            background: rgba(255, 255, 255, 0.4);
         }
     }
 }

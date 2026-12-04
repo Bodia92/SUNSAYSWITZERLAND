@@ -65,6 +65,13 @@
         .swiper-slide {
             height: auto !important;
         }
+
+        // peek: container width minus 40px, the rest shows neighbour cards
+        &.swiper-initialized .swiper-slide {
+            @include mq-down(md) {
+                width: calc(100% - 40px);
+            }
+        }
     }
 }
 

@@ -27,24 +27,9 @@
                 }
             }
 
-            @media (max-width: 991.98px) {
-                flex-direction: row;
-                gap: 0;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
+            @include mq-down(lg) {
+                @include peek-track;
                 scroll-behavior: smooth;
-                -webkit-overflow-scrolling: touch;
-                overscroll-behavior-x: contain;
-                margin-left: -20px;
-                margin-right: -20px;
-
-                > .project-card {
-                    flex: 0 0 100%;
-                    width: 100%;
-                    min-width: 0;
-                    scroll-snap-align: start;
-                    scroll-snap-stop: always;
-                }
             }
         }
 

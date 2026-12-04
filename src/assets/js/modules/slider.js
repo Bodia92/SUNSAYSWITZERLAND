@@ -16,6 +16,22 @@ function getSliderNav(root) {
     };
 }
 
+// Mobile dots (Tesla-style): bullets live in .swiper-nav__bullets, arrows are hidden < lg via CSS
+function getSliderBullets(root) {
+    const el = root?.querySelector(".swiper-nav__bullets");
+    if (!el) return undefined;
+
+    return {
+        el,
+        clickable: true,
+        bulletClass: "swiper-nav__bullet",
+        bulletActiveClass: "is-active",
+        lockClass: "is-locked",
+        renderBullet: (index, className) =>
+            `<button type="button" class="${className}" aria-label="Go to slide ${index + 1}"></button>`,
+    };
+}
+
 function initReviewsSlider() {
     const sliders = [...document.querySelectorAll(".reviews__slider")];
     if (!sliders.length) return;
@@ -98,7 +114,7 @@ function initTeamSlider() {
             if (swiper || !mq.matches) return;
 
             swiper = new Swiper(sliderEl, {
-                modules: [Navigation],
+                modules: [Navigation, Pagination],
                 speed: 600,
                 spaceBetween: 16,
                 slidesPerView: 1,
@@ -106,6 +122,7 @@ function initTeamSlider() {
                 watchSlidesProgress: true,
                 grabCursor: true,
                 navigation: getSliderNav(wrapEl),
+                pagination: getSliderBullets(wrapEl),
             });
         };
 
@@ -472,20 +489,24 @@ function initBuildingSlider() {
     if (!sliderEl) return;
 
     new Swiper(sliderEl, {
-        modules: [Navigation],
+        modules: [Navigation, Pagination],
         speed: 600,
-        spaceBetween: 24,
-        slidesPerView: 1,
+        // < md: neighbour cards peek on both sides (width set in _building.scss)
+        spaceBetween: 10,
+        slidesPerView: "auto",
+        centeredSlides: true,
+        centeredSlidesBounds: true,
         watchOverflow: true,
         watchSlidesProgress: true,
         grabCursor: true,
-        navigation: {
-            nextEl: sliderEl.querySelector(".swiper-button-next"),
-            prevEl: sliderEl.querySelector(".swiper-button-prev"),
-        },
+        navigation: getSliderNav(sliderEl),
+        pagination: getSliderBullets(sliderEl),
         breakpoints: {
             768: {
                 slidesPerView: 2,
+                spaceBetween: 24,
+                centeredSlides: false,
+                centeredSlidesBounds: false,
             },
             1200: {
                 slidesPerView: 3,
@@ -512,7 +533,7 @@ function initFeatureSliders() {
         const desktopCount = Number(sliderEl.dataset.desktop) === 4 ? 4 : 5;
 
         new Swiper(sliderEl, {
-            modules: [Navigation],
+            modules: [Navigation, Pagination],
             speed: 600,
             spaceBetween: 12,
             slidesPerView: 1,
@@ -520,6 +541,7 @@ function initFeatureSliders() {
             watchSlidesProgress: true,
             grabCursor: true,
             navigation: getSliderNav(wrapEl),
+            pagination: getSliderBullets(wrapEl),
             breakpoints: {
                 576: {
                     slidesPerView: 2,
@@ -560,7 +582,7 @@ function initBlogSliders() {
         const isInsights = wrapEl.classList.contains("insights-slider__wrap");
 
         const swiper = new Swiper(sliderEl, {
-            modules: [Navigation],
+            modules: [Navigation, Pagination],
             speed: 600,
             spaceBetween: 16,
             slidesPerView: 1,
@@ -568,6 +590,7 @@ function initBlogSliders() {
             watchSlidesProgress: true,
             grabCursor: true,
             navigation: getSliderNav(wrapEl),
+            pagination: getSliderBullets(wrapEl),
             breakpoints: isInsights
                 ? {
                       992: {

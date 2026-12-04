@@ -19,6 +19,49 @@ function updateNav(root, track) {
     next.toggleAttribute("disabled", atEnd);
 }
 
+function getStep(track) {
+    const [first, second] = track.querySelectorAll(":scope > *");
+    if (first && second) return second.offsetLeft - first.offsetLeft;
+    return getSlideWidth(track);
+}
+
+// Mobile dots (Tesla-style): one dot per scroll position, arrows are hidden < lg via CSS
+function bindDots(root, track) {
+    const dotsEl = root.querySelector("[data-scroll-dots]");
+    if (!dotsEl) return () => {};
+
+    let count = 0;
+
+    const render = () => {
+        const step = getStep(track);
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        const next = step > 0 && maxScroll > 2 ? Math.round(maxScroll / step) + 1 : 0;
+
+        if (next !== count) {
+            count = next;
+            dotsEl.innerHTML = Array.from(
+                { length: count },
+                (_, i) =>
+                    `<button type="button" class="swiper-nav__bullet" data-scroll-dot="${i}" aria-label="Go to slide ${i + 1}"></button>`,
+            ).join("");
+        }
+
+        const active = step > 0 ? Math.min(count - 1, Math.round(track.scrollLeft / step)) : 0;
+        dotsEl.querySelectorAll("[data-scroll-dot]").forEach((dot, i) => {
+            dot.classList.toggle("is-active", i === active);
+        });
+    };
+
+    dotsEl.addEventListener("click", (e) => {
+        const dot = e.target.closest("[data-scroll-dot]");
+        if (!dot) return;
+        track.scrollTo({ left: Number(dot.dataset.scrollDot) * getStep(track), behavior: "smooth" });
+    });
+
+    render();
+    return render;
+}
+
 function bindScrollSlider(root) {
     const track = root.querySelector("[data-scroll-track]");
     const prev = root.querySelector("[data-scroll-prev]");
@@ -37,14 +80,19 @@ function bindScrollSlider(root) {
         track.scrollBy({ left: getSlideWidth(track), behavior: "smooth" });
     };
 
-    const onScroll = () => updateNav(root, track);
+    const renderDots = bindDots(root, track);
+
+    const onScroll = () => {
+        updateNav(root, track);
+        renderDots();
+    };
 
     prev.addEventListener("click", onPrev);
     next.addEventListener("click", onNext);
     track.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
-    updateNav(root, track);
+    onScroll();
 }
 
 export function initScrollSliders() {
