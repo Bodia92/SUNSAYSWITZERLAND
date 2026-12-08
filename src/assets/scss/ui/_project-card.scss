@@ -266,5 +266,20 @@
         @media (min-width: 992px) {
             margin-top: 24px;
         }
+
+        // narrow card on mobile: fit the button into the card, let the label wrap if needed
+        @media (max-width: 991.98px) {
+            --btn-pad-x: 16px;
+            gap: 8px;
+            width: 100%;
+            max-width: 100%;
+            font-size: 14px;
+            line-height: 1.3;
+            white-space: normal;
+
+            .arrow-icon {
+                flex-shrink: 0;
+            }
+        }
     }
 }

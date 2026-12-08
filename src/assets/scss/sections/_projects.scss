@@ -28,8 +28,15 @@
             }
 
             @include mq-down(lg) {
-                @include peek-track;
+                // one full slide, no peek: tall cards with a wide button get clipped otherwise;
+                // gap = container padding pushes the neighbour exactly off-screen
+                @include peek-track($gap: var(--padding-container), $peek: 0px);
                 scroll-behavior: smooth;
+
+                // 100% here is the track content box (already minus padding-start)
+                > * {
+                    flex-basis: calc(100% - var(--padding-container));
+                }
             }
         }
 
