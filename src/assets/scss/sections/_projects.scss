@@ -28,14 +28,24 @@
             }
 
             @include mq-down(lg) {
-                // one full slide, no peek: tall cards with a wide button get clipped otherwise;
-                // gap = container padding pushes the neighbour exactly off-screen
-                @include peek-track($gap: var(--padding-container), $peek: 0px);
+                // full-bleed slides: the track already spans the viewport (negative margin),
+                // so drop the start padding / trailing spacer and make each slide 100% wide
+                @include peek-track($gap: 0px, $peek: 0px);
+                padding-inline-start: 0;
+                scroll-padding-inline: 0;
                 scroll-behavior: smooth;
 
-                // 100% here is the track content box (already minus padding-start)
+                &::after {
+                    content: none;
+                }
+
                 > * {
-                    flex-basis: calc(100% - var(--padding-container));
+                    flex-basis: 100%;
+                }
+
+                // image goes edge to edge, the white card stays aligned with the container
+                .project-card__content {
+                    width: calc(100% - var(--padding-container) * 2);
                 }
             }
         }

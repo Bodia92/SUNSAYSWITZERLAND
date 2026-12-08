@@ -1,3 +1,5 @@
+import { bindAutoplayResume } from "./autoplay-resume.js";
+
 const MQ_DESKTOP = "(min-width: 992px)";
 
 function getSlideWidth(track) {
@@ -62,6 +64,66 @@ function bindDots(root, track) {
     return render;
 }
 
+/**
+ * Mobile autoplay: data-scroll-autoplay="5000" (ms) on [data-scroll-slider].
+ * Runs only < lg, while the slider is on screen and the tab is visible;
+ * stops on a tap / swipe (resumes after page scroll or a tap outside, see autoplay-resume.js)
+ * and loops back to the first slide.
+ */
+function bindAutoplay(root, track, media) {
+    const delay = Number(root.dataset.scrollAutoplay);
+    if (!delay || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let timer = null;
+    let inView = false;
+    let stopped = false;
+
+    const tick = () => {
+        const step = getStep(track);
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (step <= 0 || maxScroll <= 2) return;
+
+        const left = track.scrollLeft >= maxScroll - 2 ? 0 : track.scrollLeft + step;
+        track.scrollTo({ left, behavior: "smooth" });
+    };
+
+    const stop = () => {
+        clearInterval(timer);
+        timer = null;
+    };
+
+    const start = () => {
+        stop();
+        if (stopped || media.matches || !inView || document.hidden) return;
+        timer = setInterval(tick, delay);
+    };
+
+    new IntersectionObserver(
+        ([entry]) => {
+            inView = entry.isIntersecting;
+            start();
+        },
+        { threshold: 0.3 },
+    ).observe(track);
+
+    const pause = bindAutoplayResume(root, () => {
+        stopped = false;
+        start();
+    });
+
+    // a tap / swipe / dot click stops autoplay, so the user can read the card
+    const stopByUser = () => {
+        stopped = true;
+        stop();
+        pause();
+    };
+
+    track.addEventListener("pointerdown", stopByUser, { passive: true });
+    root.querySelector("[data-scroll-dots]")?.addEventListener("click", stopByUser);
+    document.addEventListener("visibilitychange", start);
+    media.addEventListener("change", start);
+}
+
 function bindScrollSlider(root) {
     const track = root.querySelector("[data-scroll-track]");
     const prev = root.querySelector("[data-scroll-prev]");
@@ -93,6 +155,7 @@ function bindScrollSlider(root) {
     window.addEventListener("resize", onScroll);
 
     onScroll();
+    bindAutoplay(root, track, media);
 }
 
 export function initScrollSliders() {

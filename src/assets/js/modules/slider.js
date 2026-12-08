@@ -1,10 +1,12 @@
 import Swiper from "swiper";
-import { FreeMode, Navigation, Pagination, Scrollbar } from "swiper/modules";
+import { Autoplay, FreeMode, Navigation, Pagination, Scrollbar } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/scrollbar";
+
+import { bindAutoplayResume } from "./autoplay-resume.js";
 
 function getSliderNav(root) {
     const nav = root?.querySelector(".swiper-nav");
@@ -110,19 +112,38 @@ function initTeamSlider() {
 
         let swiper = null;
 
+        // autoplay stopped by a tap / swipe / bullet comes back after page scroll or a tap outside
+        const pauseAutoplay = bindAutoplayResume(wrapEl, () => swiper?.autoplay?.start());
+
         const mount = () => {
             if (swiper || !mq.matches) return;
 
             swiper = new Swiper(sliderEl, {
-                modules: [Navigation, Pagination],
+                modules: [Navigation, Pagination, Autoplay],
                 speed: 600,
                 spaceBetween: 16,
                 slidesPerView: 1,
                 watchOverflow: true,
                 watchSlidesProgress: true,
                 grabCursor: true,
+                loop: true,
+                autoplay: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                    ? false
+                    : {
+                          delay: 3000,
+                          disableOnInteraction: true,
+                      },
                 navigation: getSliderNav(wrapEl),
                 pagination: getSliderBullets(wrapEl),
+                on: {
+                    // a plain tap (no swipe) should also stop autoplay, so the card can be read
+                    touchStart(s) {
+                        s.autoplay?.stop();
+                    },
+                    autoplayStop() {
+                        pauseAutoplay();
+                    },
+                },
             });
         };
 
