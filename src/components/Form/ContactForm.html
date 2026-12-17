@@ -33,7 +33,7 @@
                     type="text"
                     name="your-name"
                     id="{{#if formId}}{{formId}}{{else}}contact-form{{/if}}-name"
-                    placeholder="John"
+                    placeholder="Name"
                     autocomplete="off"
                     required
                     data-validate-name
@@ -87,10 +87,11 @@
         </div>
     </div>
 
+    <!-- TODO(back): Privacy Policy link → privacy policy page (get_privacy_policy_url()) -->
     <p class="contact-form__consent">
-        By clicking “Send message,” I agree to the
-        <a href="#">Privacy Policy</a>
-        and consent to the processing of my personal data.
+        By clicking “Send message,” I confirm that I have read the
+        <a href="/privacy-policy/">Privacy Policy</a>
+        and consent to the processing of my personal data
     </p>
 
     <div class="form-actions">

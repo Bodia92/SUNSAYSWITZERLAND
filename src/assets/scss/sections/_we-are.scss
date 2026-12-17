@@ -172,6 +172,15 @@
         width: 100%;
         height: 100%;
         text-align: center;
+
+        // desktop: Vision / Mission texts have different line counts —
+        // start both from the same line instead of pinning them to the bottom
+        // (from xl: narrower cards need the bottom-pinned layout to fit the text)
+        @include mq(xl) {
+            align-self: stretch;
+            justify-content: flex-start;
+            padding-top: 270px;
+        }
     }
     // .we-are__item-title
     &__item-title {

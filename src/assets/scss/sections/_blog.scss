@@ -11,6 +11,23 @@
         color: var(--black);
     }
 
+    // .blog__text
+    &__text {
+        max-width: 760px;
+        color: var(--gray-color);
+        @include t-lead;
+        font-weight: 500;
+        line-height: 150%;
+
+        &:not(:last-child) {
+            margin-bottom: 32px;
+
+            @include mq-down(lg) {
+                margin-bottom: 24px;
+            }
+        }
+    }
+
     // .blog__grid
     &__grid {
         display: grid;

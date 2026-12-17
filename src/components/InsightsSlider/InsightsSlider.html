@@ -1,4 +1,5 @@
-<section class="section insights-slider" data-insights-slider>
+{{#if hidden}}<!-- TODO(back): block hidden on client request (will be turned on again later). Add ACF toggle "Show block" and remove the "hidden" class when it is on -->
+{{/if}}<section class="section insights-slider{{#if hidden}} hidden{{/if}}" data-insights-slider>
     <div class="insights-slider__container">
         <h2 class="insights-slider__title title">Insights</h2>
 
@@ -9,15 +10,15 @@
             </button>
             <button class="insights-slider__filter" type="button" data-insights-filter="market-insights">
                 <span class="insights-slider__filter-dot" aria-hidden="true"></span>
-                Market Insights
+                Market trends
             </button>
             <button class="insights-slider__filter" type="button" data-insights-filter="investment-roi">
                 <span class="insights-slider__filter-dot" aria-hidden="true"></span>
-                Investment &amp; ROI
+                Investment &amp; returns
             </button>
             <button class="insights-slider__filter" type="button" data-insights-filter="policy-regulation">
                 <span class="insights-slider__filter-dot" aria-hidden="true"></span>
-                Policy &amp; Regulation
+                Policy &amp; regulation
             </button>
         </div>
 
@@ -28,9 +29,9 @@
                         {{> Blog/BlogCard
                             image="img01.jpg"
                             date="19.08.2026"
-                            category="Market Insights"
+                            category="Market trends"
                             categorySlug="market-insights"
-                            title="Grid of tomorrow: insights into utility-scale PV, BESS &amp; hybrid solutions"
+                            title="Grid of tomorrow: insights into utility-scale PV, BESS & hybrid solutions"
                             href="blog-open.html"
                         }}
                     </div>
@@ -38,9 +39,9 @@
                         {{> Blog/BlogCard
                             image="img02.jpg"
                             date="19.08.2026"
-                            category="Investment &amp; ROI"
+                            category="Investment & returns"
                             categorySlug="investment-roi"
-                            title="The power hub: commercial solar, storage &amp; hybrid innovations"
+                            title="The power hub: commercial solar, storage & hybrid innovations"
                             href="blog-open.html"
                         }}
                     </div>
@@ -48,9 +49,9 @@
                         {{> Blog/BlogCard
                             image="img03.jpg"
                             date="12.08.2026"
-                            category="Policy &amp; Regulation"
+                            category="Policy & regulation"
                             categorySlug="policy-regulation"
-                            title="Energy storage &amp; solar intelligence: scaling the renewable infrastructure"
+                            title="Energy storage & solar intelligence: scaling the renewable infrastructure"
                             href="blog-open.html"
                         }}
                     </div>
@@ -58,9 +59,9 @@
                         {{> Blog/BlogCard
                             image="img04.jpg"
                             date="05.08.2026"
-                            category="Market Insights"
+                            category="Market trends"
                             categorySlug="market-insights"
-                            title="Grid of tomorrow: insights into utility-scale PV, BESS &amp; hybrid solutions"
+                            title="Grid of tomorrow: insights into utility-scale PV, BESS & hybrid solutions"
                             href="blog-open.html"
                         }}
                     </div>
@@ -68,9 +69,9 @@
                         {{> Blog/BlogCard
                             image="img05.jpg"
                             date="28.07.2026"
-                            category="Investment &amp; ROI"
+                            category="Investment & returns"
                             categorySlug="investment-roi"
-                            title="The power hub: commercial solar, storage &amp; hybrid innovations"
+                            title="The power hub: commercial solar, storage & hybrid innovations"
                             href="blog-open.html"
                         }}
                     </div>
@@ -78,9 +79,9 @@
                         {{> Blog/BlogCard
                             image="img01.jpg"
                             date="21.07.2026"
-                            category="Policy &amp; Regulation"
+                            category="Policy & regulation"
                             categorySlug="policy-regulation"
-                            title="Energy storage &amp; solar intelligence: scaling the renewable infrastructure"
+                            title="Energy storage & solar intelligence: scaling the renewable infrastructure"
                             href="blog-open.html"
                         }}
                     </div>

@@ -36,7 +36,7 @@
                     }
                 }
 
-                @media (max-width: 991.98px) {
+                @include mq-down(lg) {
                     .swiper-slide {
                         flex: 0 0 calc(50% - 12px);
 
@@ -71,6 +71,23 @@
             @include mq-down(md) {
                 width: calc(100% - 40px);
             }
+        }
+
+        // desktop: always 3 cards in a row, no arrows (mobile keeps the dots)
+        .swiper-nav {
+            @include mq(lg) {
+                display: none;
+            }
+        }
+    }
+    // .building__actions
+    &__actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 40px;
+
+        @include mq-down(lg) {
+            margin-top: 20px;
         }
     }
 }

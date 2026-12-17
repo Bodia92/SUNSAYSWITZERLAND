@@ -23,13 +23,23 @@
                         Renewable energy
                         <span>developer</span>
                     </h1>
+                    <p class="hero__text">The team behind utility-scale battery storage and solar projects</p>
+
+                    <div class="hero__actions">
+                        <!-- TODO(back): link to the Projects page -->
+                        <a href="projects.html" class="hero__action btn btn-main">
+                            <span>View our projects</span>
+                            {{> Ui/ArrowIcon }}
+                        </a>
+                    </div>
                 </div>
             </section>
 
             <section class="section we-are">
                 <div class="we-are__container we-are__head">
                     <h2 class="we-are__title title">WHO <span>WE ARE</span></h2>
-                    <div class="we-are__blockquote" data-text-fill><span>SUNSAY NRG</span> is a renewable-energy developer of utility-scale solar PV and battery storage projects</div>
+                    <!-- TODO(back): this text was not editable from the admin — bind it to its field -->
+                    <div class="we-are__blockquote" data-text-fill><span>SUNSAY NRG</span> turns land and grid capacity into utility-scale battery storage and solar projects</div>
                     <div class="we-are__text">
                         <p>Headquartered in Switzerland, we operate across European markets, adapting each project to local energy systems, regulatory frameworks and pricing conditions</p>
                         <p>We take a project from the first parcel of land through grid connection and permitting to Ready-to-Build, then supervise trusted partners through construction and operations. You own the asset throughout.</p>
@@ -45,8 +55,8 @@
                                 <div class="we-are__item-content">
                                     <h3 class="we-are__item-title">Our Vision</h3>
                                     <div class="we-are__item-text">
-                                        <p>We envision <span>a future 100% powered by</span> clean, renewable and affordable <span>energy</span> - available at any time,
-                                            in any weather</p>
+                                        <!-- TODO(back): editor/WYSIWYG field; yellow highlight = <span>...</span> -->
+                                        <p>We envision a <span>future powered entirely by clean and affordable energy</span>, available at any time and in any weather</p>
                                     </div>
                                 </div>
                             </div>
@@ -57,10 +67,8 @@
                                 <div class="we-are__item-content">
                                     <h3 class="we-are__item-title">Our mission</h3>
                                     <div class="we-are__item-text">
-                                        <p>We develop <span>key infrastructure for
-                                                a stable energy system</span> that gives
-                                            everyone access to green
-                                            energy</p>
+                                        <!-- TODO(back): editor/WYSIWYG field; yellow highlight = <span>...</span> -->
+                                        <p>We develop the <span>infrastructure for a stable energy system</span> that gives everyone access to clean energy</p>
                                     </div>
                                 </div>
                             </div>
@@ -142,9 +150,9 @@
 
             {{> Team/Team }}
 
-            {{> InsightsSlider/InsightsSlider }}
+            {{> InsightsSlider/InsightsSlider hidden=true }}
 
-            {{> Contacts/Contacts }}
+            {{> Contacts/Contacts hideReport=true }}
             <section class="section seo-section">
                 <div class="seo-section__container">
                     <div class="seo-section__content editor">

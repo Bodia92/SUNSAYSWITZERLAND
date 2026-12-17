@@ -385,6 +385,13 @@
     // .contacts__form-card
     &__form-card {
         min-width: 0;
+        // anchor target (#contacts-form): keep the card clear of the fixed header
+        scroll-margin-top: 130px;
+
+        @include mq-down(lg) {
+            scroll-margin-top: 90px;
+        }
+
         padding: 32px;
         border-radius: 32px;
         background: var(--white);

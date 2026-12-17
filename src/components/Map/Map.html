@@ -1,4 +1,5 @@
-<section class="section map" data-present-map data-map-default="ch">
+{{#if hidden}}<!-- TODO(back): block hidden on client request (will be turned on again later). Add ACF toggle "Show block" and remove the "hidden" class when it is on -->
+{{/if}}<section class="section map{{#if hidden}} hidden{{/if}}" data-present-map data-map-default="ch">
     <div class="map__container">
         <h2 class="map__title title">We are <span>present in</span></h2>
 
@@ -8,6 +9,8 @@
 
                 <ul class="map__points">
                     <li class="map__points-item" style="--x: 40.14%; --y: 52.1%;">
+                        <!-- TODO(back): map points = contact person per country (name, role, photo, phone, email, location in data-* attributes) — content from the client's doc:
+                             https://docs.google.com/document/d/1XeP7cbwU4dK6B4CDuyNzg4C_392XjolzCxhKXxQ90y0/edit -->
                         <button class="map__point" type="button" data-map-point data-country="ch" data-name="Rico Keller" data-role="Co-founder & Board Member" data-photo="@img/user01.jpg" data-phone="+41 78 447 88 06" data-phone-href="tel:+41784478806" data-email="info@sunsay.ch" data-location="SUNSAY NRG Suisse AG, c/o Fellmann &amp; Partner AG, Grafenaustrasse 7, 6300 Zug, Switzerland" aria-expanded="false" aria-label="Switzerland — Rico Keller">
                             <span class="map__pin" aria-hidden="true">
                                 <img class="map__flag" src="@img/flags/swiss.svg" alt="" width="24" height="24">

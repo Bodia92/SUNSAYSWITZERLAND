@@ -529,9 +529,12 @@ function initBuildingSlider() {
                 centeredSlides: false,
                 centeredSlidesBounds: false,
             },
-            1200: {
+            // ≥ lg: always 3 projects in a row, slider is locked (watchOverflow)
+            992: {
                 slidesPerView: 3,
                 spaceBetween: 24,
+                centeredSlides: false,
+                centeredSlidesBounds: false,
             },
         },
     });

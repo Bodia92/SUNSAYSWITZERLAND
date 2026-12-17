@@ -26,6 +26,14 @@
                     <div class="hero__text">
                         <p>Active solar PV and BESS projects in structured development</p>
                     </div>
+
+                    <div class="hero__actions">
+                        <!-- TODO(back): anchor to the "Send us a message" form on this page (#contacts-form) -->
+                        <a href="#contacts-form" class="hero__action btn btn-main">
+                            <span>Discuss a project</span>
+                            {{> Ui/ArrowIcon }}
+                        </a>
+                    </div>
                 </div>
             </section>
 
@@ -81,7 +89,7 @@
                     </div>
                 </section>
 
-                {{> Contacts/Contacts }}
+                {{> Contacts/Contacts hideReport=true }}
                 <section class="section seo-section">
                     <div class="seo-section__container">
                         <div class="seo-section__content editor">

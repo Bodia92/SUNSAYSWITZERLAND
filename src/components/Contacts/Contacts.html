@@ -164,7 +164,10 @@
                 </div>
 
                 <div class="contacts__files">
-                    <a href="#" class="contacts__file" download>
+                    {{#if hideReport}}
+                    <!-- TODO(back): report is not ready yet, client will add it in 3–6 months. Add ACF file field: show the link only when the file is set (and remove the "hidden" class) -->
+                    {{/if}}
+                    <a href="#" class="contacts__file{{#if hideReport}} hidden{{/if}}" download>
                         <span class="contacts__file-icon contacts__file-icon--report" aria-hidden="true">
                             <svg class="icon">
                                 <use href="@img/sprite.svg#icon-report"></use>
@@ -199,7 +202,7 @@
                 </div>
             </div>
 
-            <div class="contacts__form-card">
+            <div class="contacts__form-card" id="contacts-form">
                 <h3 class="contacts__form-title">Send us a note and we will come back to you within two business days</h3>
                 {{> Form/ContactForm formId="contacts-page" office="Switzerland" }}
             </div>

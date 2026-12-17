@@ -387,6 +387,7 @@
                     <h2 class="building__title title">What we <span>are building</span></h2>
                     <div class="building__text text-block">Utility-scale solar PV and battery storage projects at various stages of development</div>
 
+                    <!-- TODO(back): output exactly 3 latest projects (posts_per_page = 3), same card markup as below -->
                     <div class="building__slider js-building-slider">
                         <div class="swiper-wrapper">
                             <div class="swiper-slide">
@@ -464,33 +465,16 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="swiper-slide">
-                                <div class="building-card">
-                                    <a href="#" class="building-card__image">
-                                        <img src="@img/img01.jpg" alt="img" loading="lazy" width="436" height="327">
-
-                                        <div class="building-card__badge">SITE SECURED</div>
-                                    </a>
-                                    <div class="building-card__body">
-                                        <div class="building-card__region">
-                                            <img src="@img/flags/swiss.svg" alt="Switzerland" width="20" height="20">
-                                            Switzerland
-                                        </div>
-                                        <h3 class="building-card__title">Aargau Development</h3>
-                                        <div class="building-card__info">
-                                            <div class="building-card__info-value">12 MW</div>
-                                            <div class="building-card__info-label">SOLAR PV</div>
-                                        </div>
-                                        <div class="building-card__text">Ground-mounted PV project on agricultural land. Currently securing site rights and initiating permitting process</div>
-                                        <a href="#" class="building-card__action btn btn-outline">
-                                            <span>PROJECT DETAILS</span>
-                                            {{> Ui/ArrowIcon }}
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                         {{> Ui/SliderNav }}
+                    </div>
+
+                    <div class="building__actions">
+                        <!-- TODO(back): link to the Projects page -->
+                        <a href="projects.html" class="building__btn btn btn-outline">
+                            <span>View all projects</span>
+                            {{> Ui/ArrowIcon }}
+                        </a>
                     </div>
                 </div>
             </section>
