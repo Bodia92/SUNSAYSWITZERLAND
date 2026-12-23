@@ -542,7 +542,9 @@ function initBuildingSlider() {
 
 /**
  * Reusable feature cards slider (.js-feature-slider).
- * data-desktop="4"|"5" — cards per row on desktop (≥992 / ≥1200).
+ * data-desktop="4" — Swiper on all widths, 4 per view from 992.
+ * data-desktop="5" (default) — Swiper only below 992; on desktop all cards are shown
+ * as a static row (5 from 1280, 3 + 2 on 992–1279, see _feature-slider.scss).
  * Nav is hidden via watchOverflow + .swiper-nav:has(.swiper-button-lock)
  * when there are not enough slides to scroll.
  */
@@ -550,43 +552,62 @@ function initFeatureSliders() {
     const sliders = [...document.querySelectorAll(".js-feature-slider")];
     if (!sliders.length) return;
 
+    const mobileMq = window.matchMedia("(max-width: 991.98px)");
+
     sliders.forEach((sliderEl) => {
         const wrapEl = sliderEl.closest(".feature-slider__wrap");
         if (!wrapEl) return;
 
         const desktopCount = Number(sliderEl.dataset.desktop) === 4 ? 4 : 5;
 
-        new Swiper(sliderEl, {
-            modules: [Navigation, Pagination],
-            speed: 600,
-            spaceBetween: 16,
-            // mobile: next card peeks on the right (wrap is full-bleed, see _feature-slider.scss)
-            slidesPerView: 1.2,
-            watchOverflow: true,
-            watchSlidesProgress: true,
-            grabCursor: true,
-            navigation: getSliderNav(wrapEl),
-            pagination: getSliderBullets(wrapEl),
-            breakpoints: {
-                576: {
-                    slidesPerView: 2,
-                    spaceBetween: 16,
-                },
-                768: {
-                    slidesPerView: 3,
-                    spaceBetween: 20,
-                },
-                992: {
-                    slidesPerView: Math.min(desktopCount, 4),
-                    spaceBetween: 24,
-                },
-                // 5 cards only from 1440: narrower 5-col cards can't fit title + icon
-                1440: {
-                    slidesPerView: desktopCount,
-                    spaceBetween: 24,
-                },
+        if (desktopCount === 4) {
+            createFeatureSwiper(sliderEl, wrapEl, desktopCount);
+            return;
+        }
+
+        let swiper = null;
+
+        const sync = () => {
+            if (mobileMq.matches && !swiper) {
+                swiper = createFeatureSwiper(sliderEl, wrapEl, desktopCount);
+            } else if (!mobileMq.matches && swiper) {
+                swiper.destroy(true, true);
+                swiper = null;
+            }
+        };
+
+        sync();
+        mobileMq.addEventListener("change", sync);
+    });
+}
+
+function createFeatureSwiper(sliderEl, wrapEl, desktopCount) {
+    return new Swiper(sliderEl, {
+        modules: [Navigation, Pagination],
+        speed: 600,
+        spaceBetween: 16,
+        // mobile: next card peeks on the right (wrap is full-bleed, see _feature-slider.scss)
+        slidesPerView: 1.2,
+        watchOverflow: true,
+        watchSlidesProgress: true,
+        grabCursor: true,
+        navigation: getSliderNav(wrapEl),
+        pagination: getSliderBullets(wrapEl),
+        breakpoints: {
+            576: {
+                slidesPerView: 2,
+                spaceBetween: 16,
             },
-        });
+            768: {
+                slidesPerView: 3,
+                spaceBetween: 20,
+            },
+            // only reached by data-desktop="4": the 5-card variant is not a slider on desktop
+            992: {
+                slidesPerView: desktopCount,
+                spaceBetween: 24,
+            },
+        },
     });
 }
 

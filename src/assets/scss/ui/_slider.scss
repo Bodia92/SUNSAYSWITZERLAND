@@ -58,7 +58,10 @@
         right: 0 !important;
     }
 
-    &:has(.swiper-button-lock) {
+    // nothing to scroll: Swiper lock, or both arrows disabled (Swiper with centeredSlides
+    // doesn't always lock; scroll-slider.js only sets [disabled])
+    &:has(.swiper-button-lock),
+    &:has(.swiper-button-prev:disabled):has(.swiper-button-next:disabled) {
         display: none;
     }
 

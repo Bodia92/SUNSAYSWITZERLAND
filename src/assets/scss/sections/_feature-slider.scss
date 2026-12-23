@@ -97,14 +97,40 @@
                 display: none;
             }
 
-            // default / 5 cards
+            // default / 5 cards: on desktop Swiper is not mounted (see slider.js), all cards stay visible —
+            // 5 in a row from xl (cards scaled down below 1440), 3 + 2 rows on lg
             &[data-desktop="5"],
             &:not([data-desktop]) {
-                .swiper-slide {
-                    flex: 0 0 calc((100% - 80px) / 5);
+                @include mq(lg) {
+                    .swiper-wrapper {
+                        flex-wrap: wrap;
+                        justify-content: center;
+                        gap: 4px 16px;
+                    }
 
-                    &:nth-child(n + 6) {
-                        display: none;
+                    .swiper-slide {
+                        flex: 0 0 calc((100% - 32px) / 3);
+                    }
+                }
+
+                @include mq(xl) {
+                    .swiper-wrapper {
+                        justify-content: flex-start;
+                        column-gap: 12px;
+                    }
+
+                    .swiper-slide {
+                        flex-basis: calc((100% - 48px) / 5);
+                    }
+                }
+
+                @include mq("2xl") {
+                    .swiper-wrapper {
+                        column-gap: 24px;
+                    }
+
+                    .swiper-slide {
+                        flex-basis: calc((100% - 96px) / 5);
                     }
                 }
             }
@@ -121,8 +147,6 @@
             }
 
             @media (max-width: 1199.98px) {
-                &[data-desktop="5"],
-                &:not([data-desktop]),
                 &[data-desktop="4"] {
                     .swiper-slide {
                         flex: 0 0 calc((100% - 60px) / 4);
@@ -271,9 +295,9 @@
         line-height: 1.5;
     }
 
-    // 5 cards per row (≥ 1440, see slider.js): smaller title and icon so long words don't hit the icon
+    // 5 cards per row (≥ xl, see slider.js): smaller title and icon so long words don't hit the icon
     .feature-slider__slider[data-desktop="5"] & {
-        @include mq("2xl") {
+        @include mq(xl) {
             .feature-card__head {
                 flex-direction: row; // keeps the icon on the right despite the narrow-card container query
                 gap: 12px;
@@ -286,6 +310,19 @@
             .feature-card__icon {
                 width: 32px;
                 height: 32px;
+            }
+        }
+
+        // 1280–1439: cards ~220px wide — tighter padding and text so 5 still fit in a row
+        @include mq-between(xl, "2xl") {
+            padding: 20px;
+
+            .feature-card__head {
+                gap: 8px;
+            }
+
+            .feature-card__text {
+                font-size: 15px;
             }
         }
     }

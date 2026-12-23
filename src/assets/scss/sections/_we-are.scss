@@ -175,8 +175,8 @@
 
         // desktop: Vision / Mission texts have different line counts —
         // start both from the same line instead of pinning them to the bottom
-        // (from xl: narrower cards need the bottom-pinned layout to fit the text)
-        @include mq(xl) {
+        // (checked down to 992: the longest text still ends ~58px above the card bottom)
+        @include mq(lg) {
             align-self: stretch;
             justify-content: flex-start;
             padding-top: 270px;
